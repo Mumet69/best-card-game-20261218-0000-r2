@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonmarket Duels — a card game of bargains and bravado</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="lanterns" aria-hidden="true"></div>
+
+  <!-- ======= top bar: rival + intent ======= -->
+  <header id="topbar">
+    <div id="rival-panel" class="fighter-panel">
+      <div id="rival-portrait" class="portrait"></div>
+      <div class="fighter-meta">
+        <div id="rival-name" class="fighter-name">Madame Vex</div>
+        <div class="hp-track"><div id="rival-hp-fill" class="hp-fill rival"></div>
+          <span id="rival-hp-text" class="hp-text">30 / 30</span></div>
+        <div id="rival-status" class="status-row"></div>
+      </div>
+      <div id="rival-shield" class="shield-badge hidden">🛡 0</div>
+    </div>
+
+    <div id="intent-banner" title="What the rival will do after your turn">
+      <div id="intent-label">RIVAL INTENT</div>
+      <div id="intent-main"><span id="intent-icon">⚔</span> <span id="intent-text">Strike for 9</span></div>
+      <div id="intent-hint">Raise a shield to block it!</div>
+    </div>
+
+    <div id="ladder-panel">
+      <div class="ladder-title">RIVAL LADDER</div>
+      <div id="ladder-pips"></div>
+      <div id="score-line">SCORE <b id="score-value">0</b></div>
+      <button id="mute-btn" class="small-btn" title="Toggle sound (M)">♪ Sound on</button>
+    </div>
+  </header>
+
+  <!-- ======= rival hand (card backs) ======= -->
+  <div id="rival-hand" aria-label="Rival's hand"></div>
+
+  <!-- ======= centre table ======= -->
+  <main id="table">
+    <div id="table-felt"></div>
+    <div id="played-zone">
+      <div id="played-label">PLAYED THIS TURN</div>
+      <div id="played-cards"></div>
+    </div>
+    <div id="combo-meter">
+      <div id="combo-title">COMBO</div>
+      <div id="combo-pips"></div>
+      <div id="combo-text">Play 2 cards of one suit: Resonance +2 power.<br>Play 3 different suits: Tricolor Chain — draw 1, heal 2.</div>
+    </div>
+    <div id="turn-banner" class="hidden"></div>
+    <div id="floaters"></div>
+  </main>
+
+  <!-- ======= bottom bar: player + hand ======= -->
+  <footer id="bottombar">
+    <div id="player-panel" class="fighter-panel">
+      <div id="player-portrait" class="portrait"></div>
+      <div class="fighter-meta">
+        <div class="fighter-name">You · Night Broker</div>
+        <div class="hp-track"><div id="player-hp-fill" class="hp-fill player"></div>
+          <span id="player-hp-text" class="hp-text">30 / 30</span></div>
+        <div id="player-status" class="status-row"></div>
+      </div>
+      <div id="player-shield" class="shield-badge hidden">🛡 0</div>
+      <div id="energy-box">
+        <div class="energy-label">ENERGY</div>
+        <div id="energy-orbs"></div>
+      </div>
+    </div>
+
+    <div id="hand" aria-label="Your hand"></div>
+
+    <div id="action-column">
+      <div id="deck-info">Deck <b id="deck-count">0</b> · Discard <b id="discard-count">0</b></div>
+      <button id="end-turn-btn">END TURN ▸</button>
+      <div id="keys-hint">Click a card or press 1–7<br>Enter = end turn · M = sound</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="hidden"></div>
+
+  <!-- ======= title screen ======= -->
+  <section id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="title-suits" id="title-suits"></div>
+      <h1>MOONMARKET<br><span>DUELS</span></h1>
+      <p class="tagline">Out-bargain three rival card-sharps under the lanterns.<br>
+      Read their intent. Counter it. Chain your suits.</p>
+      <div class="how-to">
+        <div class="how-step"><b>1 · READ</b><span>The banner shows exactly what the rival will do next — strike, shield, curse or heal.</span></div>
+        <div class="how-step"><b>2 · COUNTER</b><span>Spend 3 energy on cards: block a strike, pierce a shield, punish a heal.</span></div>
+        <div class="how-step"><b>3 · COMBINE</b><span>Two of one suit = Resonance +2. Three suits = Tricolor Chain. Win, draft a new card, climb.</span></div>
+      </div>
+      <div id="title-ladder"></div>
+      <button id="start-btn" class="big-btn">▶ &nbsp;START THE DUEL</button>
+      <div class="title-keys">Mouse or keys 1–7 to play cards · Enter ends your turn</div>
+    </div>
+  </section>
+
+  <!-- ======= draft screen ======= -->
+  <section id="draft-screen" class="overlay hidden">
+    <div class="draft-card">
+      <h2 id="draft-title">Rival defeated!</h2>
+      <p id="draft-sub">The market offers you one card for your deck. Choose wisely — the next rival is stronger.</p>
+      <div id="draft-choices"></div>
+      <button id="draft-skip-btn" class="small-btn">Skip — heal 6 instead</button>
+    </div>
+  </section>
+
+  <!-- ======= end screen (win / loss) ======= -->
+  <section id="end-screen" class="overlay hidden">
+    <div class="end-card">
+      <div id="end-emblem">★</div>
+      <h2 id="end-title">CHAMPION OF THE MOONMARKET</h2>
+      <p id="end-sub">All three rivals bow to the Night Broker.</p>
+      <div id="end-stats"></div>
+      <button id="again-btn" class="big-btn">↻ &nbsp;PLAY AGAIN</button>
+    </div>
+  </section>
+
+  <canvas id="confetti"></canvas>
+</div>
+<script type="module" src="game-boot.js"></script>
+</body>
+</html>
